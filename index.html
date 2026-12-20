@@ -291,6 +291,11 @@ function openEnv(){var e=$("#env");if(e.classList.contains("open"))return;e.clas
 $("#env").onclick=openEnv;$("#env").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}};
 /* music */
 var au=$("#au"),pp=$("#pp");
+
+au.src = "./
+wave%20to%20earth%20-%20love.
+%20(Official%20Lyric%20Video)%202.mp3";
+au.load();
 function fmt(t){if(!isFinite(t))return"0:00";var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
 function pause(){au.pause()}
 function load(u){au.src=u;au.load();$("#art").classList.remove("spin");pp.textContent="▶"}
@@ -305,7 +310,6 @@ $("#vol").oninput=function(){au.volume=this.value};au.volume=.8;
 $("#upAudio").onclick=function(){$("#fa").click()};
 $("#fa").onchange=function(){var f=this.files[0];if(!f)return;toast("Loading your song…");var r=new FileReader();r.onload=function(){load(r.result);toast("Song added. Press play ♡")};r.onerror=function(){toast("Couldn’t read that file")};r.readAsDataURL(f)};
 
-load("/_blob/5ed8b95db7e516ad987dcc8abd7a6388")
 $("#art").onclick=function(){$("#fi").click()};
 function art(d){$("#art").innerHTML='<img alt="Album artwork" src="'+d+'">'}
 $("#fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=400;var s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);S.art=c.toDataURL("image/jpeg",.8);save();art(S.art)};im.src=r.result};r.readAsDataURL(f)};
