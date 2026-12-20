@@ -292,10 +292,6 @@ $("#env").onclick=openEnv;$("#env").onkeydown=function(e){if(e.key==="Enter"||e.
 /* music */
 var au=$("#au"),pp=$("#pp");
 
-au.src = "./
-wave%20to%20earth%20-%20love.
-%20(Official%20Lyric%20Video)%202.mp3";
-au.load();
 function fmt(t){if(!isFinite(t))return"0:00";var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
 function pause(){au.pause()}
 function load(u){au.src=u;au.load();$("#art").classList.remove("spin");pp.textContent="▶"}
